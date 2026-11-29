@@ -1,6 +1,4 @@
 #pragma once
-
-// Экспорт функций из dll на Windows (на Linux макрос пустой).
 #if defined(_WIN32)
     #ifdef SORT_EXPORTS
         #define SORT_API __declspec(dllexport)
@@ -11,8 +9,6 @@
     #define SORT_API
 #endif
 
-// Все функции сортируют массив arr из size элементов по возрастанию.
-// Считаем, что arr != nullptr, но size может быть равен 0.
 namespace biv {
     SORT_API void bubble_sort_classic(int* arr, const int size);
     SORT_API void bubble_sort_no_swapped_opt(int* arr, const int size);

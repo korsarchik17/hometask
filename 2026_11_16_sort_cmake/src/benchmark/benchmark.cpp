@@ -16,7 +16,6 @@ struct Item {
     SortFn fn;
 };
 
-// Возвращает время сортировки копии массива в миллисекундах (или -1, если результат неверный)
 static double measure(SortFn fn, const std::vector<int>& source) {
     std::vector<int> copy = source;  // у каждой сортировки своя копия
     const auto start = std::chrono::steady_clock::now();

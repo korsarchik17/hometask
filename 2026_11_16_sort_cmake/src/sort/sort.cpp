@@ -5,8 +5,6 @@
 
 namespace biv {
 
-// ---------- Пузырьки ----------
-
 void bubble_sort_classic(int* arr, const int size) {
     for (int i = 0; i < size - 1; i++) {
         for (int j = 0; j < size - i - 1; j++) {
@@ -29,7 +27,7 @@ void bubble_sort_no_swapped_opt(int* arr, const int size) {
 }
 
 void bubble_sort_bound_opt(int* arr, const int size) {
-    int end = size - 1;  // правая граница (индекс последнего непроверенного элемента)
+    int end = size - 1;
     while (end > 0) {
         int last_swap = 0;
         for (int j = 0; j < end; j++) {
@@ -38,11 +36,9 @@ void bubble_sort_bound_opt(int* arr, const int size) {
                 last_swap = j;
             }
         }
-        end = last_swap;  // всё правее места последнего обмена уже на своих местах
+        end = last_swap;
     }
 }
-
-// ---------- Шейкерные ----------
 
 void shaker_sort(int* arr, const int size) {
     int begin = 0;
@@ -94,8 +90,6 @@ void shaker_sort_bound_opt(int* arr, const int size) {
     }
 }
 
-// ---------- Чёт-нечет ----------
-
 void odd_even_sort(int* arr, const int size) {
     bool is_swapped = true;
     while (is_swapped) {
@@ -115,16 +109,12 @@ void odd_even_sort(int* arr, const int size) {
     }
 }
 
-// ---------- Расчёска ----------
-
 void comb_sort(int* arr, const int size) {
-    if (size < 2) return;  // пустой массив и массив из 1 элемента уже отсортированы
+    if (size < 2) return;
 
     const double factor = 1.25;
     int step = size;
     bool is_swapped = true;
-    // Шаг уменьшаем В НАЧАЛЕ итерации, чтобы обязательно выполнился хотя бы один
-    // проход с шагом 1 и мы не вышли из цикла раньше времени.
     while (step > 1 || is_swapped) {
         if (step > 1) {
             step = static_cast<int>(step / factor);
@@ -140,8 +130,6 @@ void comb_sort(int* arr, const int size) {
     }
 }
 
-// ---------- Выбором ----------
-
 void selection_sort(int* arr, const int size) {
     for (int i = 0; i < size - 1; i++) {
         int min = i;
@@ -151,8 +139,6 @@ void selection_sort(int* arr, const int size) {
         if (min != i) std::swap(arr[i], arr[min]);
     }
 }
-
-// ---------- Вставками ----------
 
 void insertion_sort(int* arr, const int size) {
     for (int i = 1; i < size; i++) {
@@ -169,9 +155,6 @@ void insertion_sort(int* arr, const int size) {
 void insertion_sort_binary(int* arr, const int size) {
     for (int i = 1; i < size; i++) {
         const int x = arr[i];
-
-        // Ищем позицию вставки в отсортированной части [0, i).
-        // Условие "x < arr[mid]" (строго) сохраняет устойчивость.
         int beg = 0;
         int end = i;
         while (beg < end) {
@@ -188,8 +171,6 @@ void insertion_sort_binary(int* arr, const int size) {
     }
 }
 
-// ---------- Шелла ----------
-
 void shell_sort(int* arr, const int size) {
     int step = size / 2;
     while (step > 0) {
@@ -205,8 +186,6 @@ void shell_sort(int* arr, const int size) {
         step /= 2;
     }
 }
-
-// ---------- Быстрая (медиана трёх) ----------
 
 static int median_of_three(const int a, const int b, const int c) {
     if ((a <= b && b <= c) || (c <= b && b <= a)) return b;
@@ -238,8 +217,6 @@ void quick_sort_median3(int* arr, const int size) {
     quick_sort_rec(arr, 0, size - 1);
 }
 
-// ---------- Слиянием ----------
-
 static void merge(int* const arr, int* const buf, const int beg, const int mid, const int end) {
     int i = beg, j = mid + 1, k = beg;
 
@@ -269,8 +246,6 @@ void merge_sort(int* arr, const int size) {
     delete[] buf;
 }
 
-// ---------- Пирамидальная ----------
-
 static void heapify(int* const arr, const int size, const int root) {
     int max = root;
     const int left = 2 * root + 1;
@@ -286,7 +261,6 @@ static void heapify(int* const arr, const int size, const int root) {
 }
 
 void heap_sort(int* arr, const int size) {
-    // Для сортировки по возрастанию строим кучу с максимумом в корне.
     for (int i = size / 2 - 1; i >= 0; i--) heapify(arr, size, i);
 
     for (int i = size - 1; i > 0; i--) {
@@ -295,4 +269,4 @@ void heap_sort(int* arr, const int size) {
     }
 }
 
-}  // namespace biv
+}
