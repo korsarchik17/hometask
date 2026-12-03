@@ -24,3 +24,4 @@ cmake --build .
 ctest --output-on-failure
 
 cd ..
+pause

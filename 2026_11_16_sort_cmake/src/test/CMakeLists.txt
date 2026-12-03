@@ -1,30 +1,57 @@
-# Каждая сортировка тестируется в отдельном exe-файле
-set(SORT_NAMES
-    bubble_sort_classic
-    bubble_sort_no_swapped_opt
-    bubble_sort_bound_opt
-    shaker_sort
-    shaker_sort_bound_opt
-    odd_even_sort
-    comb_sort
-    selection_sort
-    insertion_sort
-    insertion_sort_binary
-    shell_sort
-    quick_sort_median3
-    merge_sort
-    heap_sort
-)
+add_executable(test_bubble_sort_classic test_bubble_sort_classic.cpp)
+target_link_libraries(test_bubble_sort_classic gtest sort)
 
-foreach(name IN LISTS SORT_NAMES)
-    set(SOURCES test_${name}.cpp test_utils.hpp)
+add_executable(test_bubble_sort_bound_opt test_bubble_sort_bound_opt.cpp)
+target_link_libraries(test_bubble_sort_bound_opt gtest sort)
 
-    add_executable(test_${name} ${SOURCES})
+add_executable(test_bubble_sort_no_swapped_opt test_bubble_sort_no_swapped_opt.cpp)
+target_link_libraries(test_bubble_sort_no_swapped_opt gtest sort)
 
-    target_link_libraries(test_${name}
-        gtest
-        ${SORT_LIB}
-    )
+add_executable(test_comb_sort test_comb_sort.cpp)
+target_link_libraries(test_comb_sort gtest sort)
 
-    add_test(NAME test_${name} COMMAND test_${name})
-endforeach()
+add_executable(test_shaker_sort test_shaker_sort.cpp)
+target_link_libraries(test_shaker_sort gtest sort)
+
+add_executable(test_shaker_sort_bound_opt test_shaker_sort_bound_opt.cpp)
+target_link_libraries(test_shaker_sort_bound_opt gtest sort)
+
+add_executable(test_odd_even_sort test_odd_even_sort.cpp)
+target_link_libraries(test_odd_even_sort gtest sort)
+
+add_executable(test_selection_sort test_selection_sort.cpp)
+target_link_libraries(test_selection_sort gtest sort)
+
+add_executable(test_insertion_sort test_insertion_sort.cpp)
+target_link_libraries(test_insertion_sort gtest sort)
+
+add_executable(test_insertion_sort_binary test_insertion_sort_binary.cpp)
+target_link_libraries(test_insertion_sort_binary gtest sort)
+
+add_executable(test_shell_sort test_shell_sort.cpp)
+target_link_libraries(test_shell_sort gtest sort)
+
+add_executable(test_quick_sort_median3 test_quick_sort_median3.cpp)
+target_link_libraries(test_quick_sort_median3 gtest sort)
+
+add_executable(test_merge_sort test_merge_sort.cpp)
+target_link_libraries(test_merge_sort gtest sort)
+
+add_executable(test_heap_sort test_heap_sort.cpp)
+target_link_libraries(test_heap_sort gtest sort)
+
+add_test(NAME test_bubble_sort_classic COMMAND test_bubble_sort_classic)
+add_test(NAME test_bubble_sort_bound_opt COMMAND test_bubble_sort_bound_opt)
+add_test(NAME test_bubble_sort_no_swapped_opt COMMAND test_bubble_sort_no_swapped_opt)
+add_test(NAME test_comb_sort COMMAND test_comb_sort)
+add_test(NAME test_shaker_sort COMMAND test_shaker_sort)
+add_test(NAME test_shaker_sort_bound_opt COMMAND test_shaker_sort_bound_opt)
+add_test(NAME test_odd_even_sort COMMAND test_odd_even_sort)
+add_test(NAME test_selection_sort COMMAND test_selection_sort)
+add_test(NAME test_insertion_sort COMMAND test_insertion_sort)
+add_test(NAME test_insertion_sort_binary COMMAND test_insertion_sort_binary)
+add_test(NAME test_shell_sort COMMAND test_shell_sort)
+add_test(NAME test_quick_sort_median3 COMMAND test_quick_sort_median3)
+add_test(NAME test_merge_sort COMMAND test_merge_sort)
+add_test(NAME test_heap_sort COMMAND test_heap_sort)
+

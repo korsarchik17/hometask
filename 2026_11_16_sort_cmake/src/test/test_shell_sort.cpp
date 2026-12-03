@@ -1,6 +1,23 @@
-#include "test_utils.hpp"
+#include <gtest/gtest.h>
 
-SORT_TESTS(shell_sort, biv::shell_sort)
+#include "sort.hpp"
+
+TEST(Equal, without_equal_elements) {
+    int actual[] = {1,8,2,5,3,11};
+    const int actual_size = sizeof(actual) / sizeof(actual[0]);
+    int expected[] = {1,2,3,5,8,11};
+
+    biv::shell_sort(actual, actual_size);
+
+    for (int i = 0; i < actual_size; i++) {
+        ASSERT_EQ(expected[i], actual[i])
+        << "Массив ожидаемый и отсортированный отличаются в элементе с индексом "
+        << i << ": "
+        << "есть " << actual[i]
+        << ", а должен быть " << expected[i];
+    }
+}
+
 
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);

@@ -269,4 +269,16 @@ void heap_sort(int* arr, const int size) {
     }
 }
 
+void introsort(int* arr, const int size) {
+
+}
+
+void msd_sort(int* arr, const int size) {
+
+}
+
+void lsd_sort(int* arr, const int size) {
+
+}
+
 }
