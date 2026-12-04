@@ -2,7 +2,7 @@
 
 #include "sort.hpp"
 
-TEST(Equal, without_equal_elements) {
+TEST(insertion_sort, without_equal_elements) {
     int actual[] = {1,8,2,5,3,11};
     const int actual_size = sizeof(actual) / sizeof(actual[0]);
     int expected[] = {1,2,3,5,8,11};
