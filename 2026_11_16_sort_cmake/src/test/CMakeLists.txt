@@ -40,6 +40,15 @@ target_link_libraries(test_merge_sort gtest sort)
 add_executable(test_heap_sort test_heap_sort.cpp)
 target_link_libraries(test_heap_sort gtest sort)
 
+add_executable(test_introsort test_introsort.cpp)
+target_link_libraries(test_introsort gtest sort)
+
+add_executable(test_msd_sort test_msd_sort.cpp)
+target_link_libraries(test_msd_sort gtest sort)
+
+add_executable(test_lsd_sort test_lsd_sort.cpp)
+target_link_libraries(test_lsd_sort gtest sort)
+
 add_test(NAME test_bubble_sort_classic COMMAND test_bubble_sort_classic)
 add_test(NAME test_bubble_sort_bound_opt COMMAND test_bubble_sort_bound_opt)
 add_test(NAME test_bubble_sort_no_swapped_opt COMMAND test_bubble_sort_no_swapped_opt)
@@ -54,4 +63,6 @@ add_test(NAME test_shell_sort COMMAND test_shell_sort)
 add_test(NAME test_quick_sort_median3 COMMAND test_quick_sort_median3)
 add_test(NAME test_merge_sort COMMAND test_merge_sort)
 add_test(NAME test_heap_sort COMMAND test_heap_sort)
-
+add_test(NAME test_introsort COMMAND test_introsort)
+add_test(NAME test_msd_sort COMMAND test_msd_sort)
+add_test(NAME test_lsd_sort COMMAND test_lsd_sort)

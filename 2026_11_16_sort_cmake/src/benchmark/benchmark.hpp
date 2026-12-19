@@ -1,23 +1,18 @@
 #pragma once
 
-#include <string>
 #include <vector>
 
 namespace biv {
-
-using sort_function = void (*)(int*, const int);
-
-struct SortInfo {
-    std::string name;
-    sort_function function;
+struct NamedSort {
+    const char *name;
+    void (*func)(int *, const int);
 };
 
-std::vector<int> create_random_array(const int size);
-
-double measure_sort_time(sort_function function, const std::vector<int>& source);
-
-void write_results(const std::string& file_name,
-                   const std::vector<SortInfo>& sorts,
-                   const std::vector<int>& sizes);
-
-}
+double check_sort(void (*sort_func)(int *arr, const int size), const int *arr,
+                  const int size);
+void generate_array(int *arr, const int size);
+void write_markdown(const char *file_name, const NamedSort *funcs,
+                    const int func_count, const int *sizes,
+                    const int sizes_count,
+                    const std::vector<std::vector<double>> &times);
+} // namespace biv

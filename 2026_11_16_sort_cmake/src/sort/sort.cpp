@@ -1,6 +1,7 @@
 #include "sort.hpp"
 
 #include <algorithm>
+#include <cmath>
 
 namespace biv {
 
@@ -172,16 +173,20 @@ void selection_sort(int* const arr, const int size) {
     }
 }
 
-void insertion_sort(int* const arr, const int size) {
-    for (int i = 1; i < size; i++) {
-        int j = i;
-        int x = arr[j];
-        while (j > 0 && x < arr[j - 1]) {
-            arr[j] = arr[j - 1];
+void insertion_sort(int* const arr, int low, int high) {
+    for (int i = low + 1; i <= high; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= low && arr[j] > key) {
+            arr[j + 1] = arr[j];
             j--;
         }
-        arr[j] = x;
+        arr[j + 1] = key;
     }
+}
+
+void insertion_sort(int* const arr, const int size) {
+    insertion_sort(arr, 0, size - 1);
 }
 
 void insertion_sort_binary(int* const arr, const int size) {
@@ -286,47 +291,190 @@ void merge_sort(int* const arr, const int size) {
     delete[] buf;
 }
 
-static void heapify(int* arr, const int arr_size, const int current_root) {
-    int max = current_root;
-    int left = 2 * current_root + 1;
-    int right = 2 * current_root + 2;
+void heapify(int arr[], int n, int root, int offset) {
+    int largest = root;
+    int left  = 2 * root + 1;
+    int right = 2 * root + 2;
 
-    if (left < arr_size && arr[left] > arr[max]) {
-        max = left;
+    if (left < n && arr[offset + left] > arr[offset + largest]) {
+        largest = left;
+    }
+    if (right < n && arr[offset + right] > arr[offset + largest]) {
+        largest = right;
     }
 
-    if (right < arr_size && arr[right] > arr[max]) {
-        max = right;
-    }
-
-    if (max != current_root) {
-        std::swap(arr[current_root], arr[max]);
-        heapify(arr, arr_size, max);
-    }
-}
-
-void heap_sort(int* const arr, const int arr_size) {
-    for (int i = arr_size / 2 - 1; i >= 0; i--) {
-        heapify(arr, arr_size, i);
-    }
-
-    for (int i = arr_size - 1; i >= 0; i--) {
-        std::swap(arr[0], arr[i]);
-        heapify(arr, i, 0);
+    if (largest != root) {
+        std::swap(arr[offset + root], arr[offset + largest]);
+        heapify(arr, n, largest, offset);
     }
 }
 
+void heap_sort(int* const arr, int low, int high) {
+    int n = high - low + 1;
+
+    for (int i = n / 2 - 1; i >= 0; i--) {
+        heapify(arr, n, i, low);
+    }
+
+    for (int i = n - 1; i > 0; i--) {
+        std::swap(arr[low], arr[low + i]);
+        heapify(arr, i, 0, low);
+    }
 }
 
-void introsort(int* arr, const int size) {
-
+void heap_sort(int* const arr, const int size) {
+    heap_sort(arr, 0, size - 1);
 }
 
-void msd_sort(int* arr, const int size) {
+const int INSERTION_THRESHOLD = 16;
 
+void introsort(int arr[], int low, int high, int depth) {
+    if (low >= high) return;
+    int size = high - low + 1;
+
+    // Для самых маленьких
+    if (size <= INSERTION_THRESHOLD) {
+        insertion_sort(arr, low, high);
+        return;
+    }
+
+    if (depth == 0) {
+        heap_sort(arr, low, high);
+        return;
+    }
+
+    // Пивот - медиана трёх
+    int mid = low + (high - low) / 2;
+    if (arr[mid] < arr[low])  std::swap(arr[low], arr[mid]);
+    if (arr[high] < arr[low]) std::swap(arr[low], arr[high]);
+    if (arr[high] < arr[mid]) std::swap(arr[mid], arr[high]);
+    int pivot = arr[mid];
+
+    int i = low, j = high;
+    while (i <= j) {
+        while (arr[i] < pivot) i++;
+        while (arr[j] > pivot) j--;
+        if (i <= j) std::swap(arr[i++], arr[j--]);
+    }
+
+    introsort(arr, low, j, depth - 1);
+    introsort(arr, i, high, depth - 1);
 }
 
-void lsd_sort(int* arr, const int size) {
-
+void introsort(int* const arr, const int size) {
+    if (size < 2) return;
+    int depth = 2 * static_cast<int>(std::log2(size));
+    introsort(arr, 0, size - 1, depth);
 }
 
+int digit(int num, int d) {
+    return (num / static_cast<int>(std::pow(10, d))) % 10;
+}
+
+void msd_sort(int* arr, int beg, int end, int d) {
+    if (end - beg + 1 <= 1 || d < 0) return;
+
+    // k - количество цифр 0..9
+    const int k = 10;
+    int* count = new int[k + 1];
+    for (int i = 0; i < k + 1; i++) {
+        count[i] = 0;
+    }
+
+    // 1. Подсчёт частот
+    for (int i = beg; i <= end; i++) {
+        int dig = digit(arr[i], d);
+        count[dig + 1]++;
+    }
+
+    // 2. Префиксные суммы → начальные позиции карманов
+    for (int i = 0; i < k; i++) {
+        count[i + 1] += count[i];
+    }
+
+    // 3. Распределение во временный массив
+    int* arr_copy = new int[end - beg + 1];
+    for (int i = beg; i <= end; i++) {
+        int dig = digit(arr[i], d);
+        arr_copy[count[dig]++] = arr[i];
+    }
+
+    // 4. Копирование обратно
+    for (int i = 0; i < (end - beg + 1); i++) {
+        arr[beg + i] = arr_copy[i];
+    }
+
+    int start = beg;
+    for (int i = 0; i < k; i++) {
+        int bucket_end = beg + count[i] - 1;
+        msd_sort(arr, start, bucket_end, d - 1);
+        start = bucket_end + 1;
+    }
+
+    delete[] count;
+    delete[] arr_copy;
+}
+
+static int count_digits(const int* arr, const int size) {
+    int max = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+
+    int digits = 1;
+    while (max >= 10) {
+        max /= 10;
+        digits++;
+    }
+    return digits;
+}
+
+void msd_sort(int* const arr, const int size) {
+    if (size < 2) return;
+    msd_sort(arr, 0, size - 1, count_digits(arr, size) - 1);
+}
+
+void lsd_sort(int* arr, const int size, const int k, const int max_digits) {
+    int* arr_copy = new int[size];
+
+    for (int d = 0; d < max_digits; d++) {
+        // 1. Подсчёт частот цифр
+        int* count = new int[k + 1];
+        for (int i = 0; i < k + 1; i++) {
+            count[i] = 0;
+        }
+
+        for (int i = 0; i < size; i++) {
+            count[digit(arr[i], d) + 1]++;
+        }
+
+        // 2. Префиксные суммы → начальные позиции
+        for (int i = 0; i < k; i++) {
+            count[i + 1] += count[i];
+        }
+
+        // 3. Распределение (идём слева направо → устойчивость!)
+        for (int i = 0; i < size; i++) {
+            int dig = digit(arr[i], d);
+            arr_copy[count[dig]++] = arr[i];
+        }
+
+        // 4. Копирование обратно
+        for (int i = 0; i < size; i++) {
+            arr[i] = arr_copy[i];
+        }
+
+        delete[] count;
+    }
+
+    delete[] arr_copy;
+}
+
+void lsd_sort(int* const arr, const int size) {
+    if (size < 2) return;
+    lsd_sort(arr, size, 10, count_digits(arr, size));
+}
+
+}
