@@ -19,6 +19,31 @@ TEST(selection_sort, without_equal_elements) {
 }
 
 
+TEST(selection_sort, repeated_values_and_zero) {
+    int actual[] = {101, 2, 0, 10, 2, 101, 0, 1};
+    const int expected[] = {0, 0, 1, 2, 2, 10, 101, 101};
+    const int size = sizeof(actual) / sizeof(actual[0]);
+    static_assert(sizeof(actual) == sizeof(expected));
+
+    biv::selection_sort(actual, size);
+
+    for (int i = 0; i < size; ++i) {
+        ASSERT_EQ(expected[i], actual[i]) << "i = " << i;
+    }
+}
+
+TEST(selection_sort, reverse_order) {
+    int actual[] = {20, 19, 18, 17, 16, 15, 14, 13, 12, 11,
+                    10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
+    const int size = sizeof(actual) / sizeof(actual[0]);
+
+    biv::selection_sort(actual, size);
+
+    for (int i = 0; i < size; ++i) {
+        ASSERT_EQ(i + 1, actual[i]) << "i = " << i;
+    }
+}
+
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
